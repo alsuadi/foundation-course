@@ -178,6 +178,10 @@ pre code {
 .nav-item:hover { background: var(--primary-soft); color: var(--primary); }
 .nav-item.active { background: var(--primary); color: #fff; }
 
+.sidebar-close { display: none; }
+.sidebar-overlay { display: none; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
 .sidebar-tip {
   margin-top: 24px;
   background: var(--primary-soft);
@@ -524,26 +528,151 @@ th { background: var(--primary-soft); color: var(--primary); }
   .ask-fab { padding: 12px 14px; bottom: 16px; inset-inline-start: 16px; }
 }
 
+/* ===== خطة السنة والفلتر ===== */
+.lang-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+.lang-chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .1s, color .1s;
+}
+.lang-chip:hover { border-color: var(--primary); color: var(--primary); }
+.lang-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.year-month > summary { font-size: 16px; }
+.year-month > summary small {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 12px;
+  padding: 2px 9px;
+  font-size: 11px;
+  margin-inline-start: 8px;
+}
+.year-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+}
+.year-lesson { background: rgba(127,127,127,.05); }
+.year-lesson > summary { font-size: 14px; }
+.file-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13px;
+}
+.file-link:hover { text-decoration: underline; }
+
 /* ===== الموبايل ===== */
 @media (max-width: 860px) {
-  .layout { flex-direction: column; }
-  .sidebar {
-    position: static;
-    width: 100%;
+  html { -webkit-text-size-adjust: 100%; }
+
+  .topbar {
     height: auto;
-    border-inline-end: none;
-    border-bottom: 1px solid var(--line);
-    display: none;
+    min-height: 58px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
   }
-  .sidebar.open { display: block; }
-  .nav { flex-direction: row; flex-wrap: wrap; }
-  .nav-item { font-size: 12px; padding: 8px 10px; }
-  .content { padding: 18px 14px 60px; }
-  .search-wrap input { width: 130px; }
-  .brand { font-size: 14px; }
-  .hero { padding: 28px 18px; }
-  .hero h1 { font-size: 22px; }
-  .lesson-body { padding: 14px; }
+  .brand { font-size: 15px; }
+  .top-actions { width: 100%; margin-inline-start: 0; }
+  .search-wrap { flex: 1; min-width: 0; }
+  .search-wrap input {
+    width: 100%;
+    font-size: 16px;
+    padding: 9px 12px;
+  }
+  .search-wrap input::placeholder { font-size: 13px; }
+  .icon-btn { width: 42px; height: 42px; }
+  .progress-label { font-size: 11px; padding: 0 8px; }
+
+  .layout { display: block; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: min(300px, 86vw);
+    height: auto;
+    z-index: 85;
+    display: block;
+    border-inline-end: none;
+    border-inline-start: 1px solid var(--line);
+    box-shadow: -8px 0 30px rgba(15, 23, 42, .18);
+    padding: 58px 14px 24px;
+    transform: translateX(105%);
+    transition: transform .16s ease;
+  }
+  .sidebar.open { transform: none; }
+  .sidebar-close {
+    display: grid;
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 12px;
+  }
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    z-index: 84;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease;
+  }
+  .sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+  .nav { flex-direction: column; }
+  .nav-item { font-size: 15px; padding: 12px 14px; }
+  .sidebar-tip { font-size: 13px; }
+
+  .content { padding: 14px 12px 88px; }
+  .hero { padding: 24px 16px; border-radius: 16px; }
+  .hero-emoji { font-size: 42px; }
+  .hero h1 { font-size: 21px; line-height: 1.5; }
+  .lead { font-size: 14px; }
+  .hero-actions { gap: 8px; }
+  .btn { min-height: 44px; padding: 10px 16px; }
+  .section-head h2 { font-size: 21px; }
+  .section-head p { font-size: 13.5px; }
+  .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  .lesson > summary { padding: 14px; font-size: 14.5px; }
+  .lesson-body { padding: 12px; }
+  .year-month > summary { font-size: 15px; }
+  .year-month > summary small { font-size: 10px; }
+  .year-lesson > summary { font-size: 13.5px; }
+  .lang-filter { gap: 6px; margin: 14px 0 18px; }
+  .lang-chip { min-height: 40px; padding: 8px 12px; font-size: 13px; }
+  .tip, .notice, .warn { padding: 10px 12px; font-size: 13.5px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+  pre { padding: 14px 12px; }
+  pre code { font-size: 12.5px; }
+
+  .ask-card { padding: 22px 16px; }
+  .ask-panel { width: 100vw; }
+  .ask-body { padding: 14px 14px 30px; }
+  #askText { font-size: 16px; }
+  .ask-fab { bottom: 14px; inset-inline-start: 14px; padding: 14px 16px; }
+  .toast { inset-inline: 12px; bottom: 78px; text-align: center; }
+}
+
+@media (max-width: 380px) {
+  .brand { font-size: 13px; }
+  .hero h1 { font-size: 19px; }
+  .lang-chip { font-size: 12px; padding: 7px 9px; }
+  .btn { font-size: 13px; }
 }
 
 @media print {
