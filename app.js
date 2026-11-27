@@ -366,18 +366,129 @@ document.querySelectorAll('.lang-chip').forEach(chip => {
   });
 });
 
+/* ===== تسجيل الدخول ===== */
+let currentUser = null;
+try { currentUser = JSON.parse(localStorage.getItem('course-user') || 'null'); } catch { currentUser = null; }
+let authMode = 'quick';
+
+const authModal = document.getElementById('authModal');
+const authOverlay = document.getElementById('authOverlay');
+const authName = document.getElementById('authName');
+const authEmail = document.getElementById('authEmail');
+const authPass = document.getElementById('authPass');
+const accountFields = document.getElementById('accountFields');
+
+function updateAuthUI() {
+  const btn = document.getElementById('loginBtn');
+  document.getElementById('loginLabel').textContent = currentUser ? currentUser.name.split(' ')[0] : 'دخول';
+  btn.classList.toggle('logged-in', !!currentUser);
+  const cur = document.getElementById('currentUser');
+  cur.hidden = !currentUser;
+  cur.textContent = currentUser
+    ? `أنت داخل باسم ${currentUser.name}${currentUser.email ? ' — ' + currentUser.email : ''}`
+    : '';
+  document.getElementById('authLogout').hidden = !currentUser;
+  document.getElementById('authSubmit').textContent = currentUser
+    ? 'حدّث الاسم'
+    : (authMode === 'quick' ? 'ادخل' : 'دخول / إنشاء حساب');
+}
+
+function openAuth() {
+  authModal.classList.add('open');
+  authOverlay.classList.add('show');
+  if (currentUser) authName.value = currentUser.name;
+  setTimeout(() => authName.focus(), 0);
+}
+function closeAuth() {
+  authModal.classList.remove('open');
+  authOverlay.classList.remove('show');
+}
+document.getElementById('loginBtn').addEventListener('click', openAuth);
+document.getElementById('closeAuth').addEventListener('click', closeAuth);
+authOverlay.addEventListener('click', closeAuth);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    authMode = tab.dataset.mode;
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t === tab));
+    accountFields.hidden = authMode !== 'account';
+    document.getElementById('authNote').textContent = authMode === 'quick'
+      ? '💡 الدخول السريع بيحفظ اسمك على جهازك بس — من غير بريد ولا كلمة مرور.'
+      : '💡 البريد اختياري. كلمة المرور محفوظة مشفّرة على جهازك — ده مش بديل عن حساب حقيقي على سيرفر.';
+    updateAuthUI();
+  });
+});
+
+async function hashPass(p) {
+  try {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch {}
+  let h = 0;
+  for (const ch of p) h = ((h << 5) - h + ch.charCodeAt(0)) | 0;
+  return 'fb' + Math.abs(h).toString(16);
+}
+
+document.getElementById('authSubmit').addEventListener('click', async () => {
+  const name = authName.value.trim();
+  if (!name) { showToast('اكتب اسمك أول ✍️'); authName.focus(); return; }
+  let id;
+  if (authMode === 'quick') {
+    id = 'quick-' + name.toLowerCase();
+    currentUser = { id, name, email: '', mode: 'quick' };
+  } else {
+    const pass = authPass.value;
+    if (!pass) { showToast('اكتب كلمة مرور 🔒'); authPass.focus(); return; }
+    const email = authEmail.value.trim().toLowerCase();
+    id = 'acc-' + (email || name.toLowerCase());
+    const accounts = JSON.parse(localStorage.getItem('course-accounts') || '{}');
+    const hash = await hashPass(pass);
+    if (accounts[id] && accounts[id].hash !== hash) { showToast('كلمة المرور غلط ❌'); return; }
+    if (!accounts[id]) accounts[id] = { name, email, hash };
+    localStorage.setItem('course-accounts', JSON.stringify(accounts));
+    currentUser = { id, name, email, mode: 'account' };
+  }
+  localStorage.setItem('course-user', JSON.stringify(currentUser));
+  closeAuth();
+  updateAuthUI();
+  loadProgress();
+  showToast(currentUser.mode === 'quick' ? `أهلاً ${name} 👋` : `تم الدخول، أهلاً ${name} 🎉`);
+});
+
+document.getElementById('authLogout').addEventListener('click', () => {
+  currentUser = null;
+  localStorage.removeItem('course-user');
+  authName.value = ''; authEmail.value = ''; authPass.value = '';
+  updateAuthUI();
+  loadProgress();
+  closeAuth();
+  showToast('تم تسجيل الخروج');
+});
+updateAuthUI();
+
 /* ===== حفظ التقدّم ===== */
 const checks = document.querySelectorAll('input[data-progress]');
 const progressBar = document.getElementById('progressBar');
 const progressLabel = document.getElementById('progressLabel');
 
-checks.forEach(box => {
-  const key = 'progress-' + box.dataset.progress;
-  box.checked = localStorage.getItem(key) === '1';
-  markLabel(box);
+function progressKey(id) {
+  return 'progress-' + (currentUser ? currentUser.id + '-' : '') + id;
+}
 
+function loadProgress() {
+  checks.forEach(box => {
+    box.checked = localStorage.getItem(progressKey(box.dataset.progress)) === '1';
+    markLabel(box);
+  });
+  updateProgress();
+}
+
+checks.forEach(box => {
   box.addEventListener('change', () => {
-    localStorage.setItem(key, box.checked ? '1' : '0');
+    localStorage.setItem(progressKey(box.dataset.progress), box.checked ? '1' : '0');
     markLabel(box);
     updateProgress();
   });
@@ -397,14 +508,14 @@ function updateProgress() {
       ? '0% — ابدأ الدرس الأول 🚀'
       : `${pct}% — أنجزت ${done} من ${checks.length}`;
 }
-updateProgress();
+loadProgress();
 
 document.getElementById('resetBtn').addEventListener('click', () => {
   if (!confirm('متأكد إنك عايز تمسح كل التقدّم؟')) return;
   checks.forEach(box => {
     box.checked = false;
     markLabel(box);
-    localStorage.removeItem('progress-' + box.dataset.progress);
+    localStorage.removeItem(progressKey(box.dataset.progress));
   });
   updateProgress();
 });

@@ -16,6 +16,7 @@
     <div class="search-wrap">
       <input type="search" id="searchInput" placeholder="ابحث في الدروس...">
     </div>
+    <button class="login-btn" id="loginBtn" title="تسجيل الدخول"><span>👤</span><b id="loginLabel">دخول</b></button>
     <button class="icon-btn" id="themeBtn" title="تغيير المظهر">🌙</button>
   </div>
 </header>
@@ -1054,6 +1055,38 @@ nums.filter(n =&gt; n % 2 === 0).map(n =&gt; n * 2); // [4,8,12]</code></pre>
     </section>
 
   </main>
+</div>
+
+<!-- ===== تسجيل الدخول ===== -->
+<div class="auth-overlay" id="authOverlay"></div>
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
+  <div class="auth-head">
+    <strong>👤 تسجيل الدخول</strong>
+    <button class="icon-btn" id="closeAuth" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="auth-tabs">
+    <button class="auth-tab active" data-mode="quick">دخول سريع</button>
+    <button class="auth-tab" data-mode="account">حساب بكلمة مرور</button>
+  </div>
+  <div class="auth-body">
+    <div id="currentUser" class="current-user" hidden></div>
+    <label class="auth-label">الاسم (مطلوب)
+      <input id="authName" type="text" placeholder="اكتب اسمك" autocomplete="name">
+    </label>
+    <div id="accountFields" hidden>
+      <label class="auth-label">البريد (اختياري)
+        <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email">
+      </label>
+      <label class="auth-label">كلمة المرور
+        <input id="authPass" type="password" placeholder="اكتب كلمة مرور" autocomplete="current-password">
+      </label>
+    </div>
+    <p class="auth-note" id="authNote">💡 الدخول السريع بيحفظ اسمك على جهازك بس — من غير بريد ولا كلمة مرور.</p>
+    <div class="auth-actions">
+      <button class="btn primary2" id="authSubmit">ادخل</button>
+      <button class="btn ghost2" id="authLogout">تسجيل خروج</button>
+    </div>
+  </div>
 </div>
 
 <!-- ===== زرار وصندوق «اسألني» ===== -->

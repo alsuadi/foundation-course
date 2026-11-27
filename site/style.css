@@ -110,6 +110,26 @@ pre code {
 
 .icon-btn:hover { background: var(--primary-soft); }
 
+.login-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  min-width: 42px;
+  height: 40px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.login-btn:hover { border-color: var(--primary); color: var(--primary); }
+.login-btn.logged-in { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
 .search-wrap input {
   border: 1px solid var(--line);
   background: var(--bg);
@@ -528,6 +548,85 @@ th { background: var(--primary-soft); color: var(--primary); }
   .ask-fab { padding: 12px 14px; bottom: 16px; inset-inline-start: 16px; }
 }
 
+/* ===== تسجيل الدخول ===== */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .45);
+  z-index: 88;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .14s;
+}
+.auth-overlay.show { opacity: 1; pointer-events: auto; }
+.auth-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 16px;
+  z-index: 89;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .14s, transform .14s;
+}
+.auth-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.auth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.auth-head strong { font-size: 17px; }
+.auth-tabs { display: flex; gap: 8px; padding: 14px 18px 0; }
+.auth-tab {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.auth-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.auth-body { padding: 16px 18px 22px; }
+.auth-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.auth-label input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.auth-label input:focus { border-color: var(--primary); }
+.auth-note { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 6px 0 14px; }
+.auth-actions { display: flex; gap: 8px; }
+.auth-actions .btn { flex: 1; min-height: 44px; }
+.current-user {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
 /* ===== خطة السنة والفلتر ===== */
 .lang-filter {
   display: flex;
@@ -595,6 +694,8 @@ th { background: var(--primary-soft); color: var(--primary); }
   }
   .search-wrap input::placeholder { font-size: 13px; }
   .icon-btn { width: 42px; height: 42px; }
+  .login-btn { padding: 0 10px; min-width: 42px; height: 42px; }
+  .login-btn b { display: none; }
   .progress-label { font-size: 11px; padding: 0 8px; }
 
   .layout { display: block; }
