@@ -333,6 +333,13 @@ if (yearRoot) {
   }).join('');
 }
 
+// على GitHub Pages الـ Markdown بيتحوّل لـ HTML، وعلى الجهاز بيفتح مباشرة
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  document.querySelectorAll('a.file-link[href$=".md"]').forEach(a => {
+    a.setAttribute('href', a.getAttribute('href').replace(/\.md$/, '.html'));
+  });
+}
+
 /* ===== فلتر اللغات ===== */
 let currentLang = 'all';
 function applyLangFilter(lang) {
