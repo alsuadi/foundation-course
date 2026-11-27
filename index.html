@@ -20,6 +20,8 @@
   </div>
 </header>
 
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 <!-- ===== شريط التقدّم ===== -->
 <div class="progress-bar-wrap">
   <div class="progress-bar" id="progressBar"></div>
@@ -30,8 +32,10 @@
 
   <!-- ===== القائمة الجانبية ===== -->
   <aside class="sidebar" id="sidebar">
+    <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="إغلاق القائمة">✕</button>
     <nav class="nav">
       <a class="nav-item active" href="#home">🏠 البداية</a>
+      <a class="nav-item" href="#year">📅 خطة السنة (96 درس)</a>
       <a class="nav-item" href="#ideas">💡 أفكار الفهم</a>
       <a class="nav-item" href="#week1">1️⃣ HTML + CSS</a>
       <a class="nav-item" href="#week2">2️⃣ JavaScript</a>
@@ -53,15 +57,22 @@
     <section id="home" class="page-section">
       <div class="hero">
         <div class="hero-emoji">🚀</div>
-        <h1>من الصفر... لأساس متين في 4 أسابيع</h1>
-        <p class="lead">هنمشي «لغة بلغة»: HTML ← CSS ← JavaScript ← Python ← أمن وتصميم. كل أسبوع تبني حاجة حقيقية تشوفها قدامك.</p>
+        <h1>من الصفر... لأساس متين في سنة كاملة</h1>
+        <p class="lead">هبدأ بـ 4 أسابيع تأسيس سريعة، وبعدين نمشي «شهر بشهر»: ويب ← JavaScript ← أدوات ← Python ← بيانات ← قواعد بيانات ← تطبيقات ← أمن ← تصميم ← مشاريع ← تخصص. 48 درس في نفس الصفحة، وتقدّمك محفوظ.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#week1">ابدأ الأسبوع الأول</a>
+          <a class="btn primary" href="#year">ابدأ خطة السنة (96 درس)</a>
+          <a class="btn ghost" href="#week1">أو راجع التأسيس في 4 أسابيع</a>
           <button class="btn ghost" id="resetBtn">إعادة ضبط التقدّم</button>
         </div>
       </div>
 
       <div class="cards-grid">
+        <a href="#year" class="week-card">
+          <span class="week-num">📅 جديد</span>
+          <h3>خطة السنة الكاملة</h3>
+          <p>12 شهر · 96 درس مفصّل — من أول سطر HTML لحد تخصصك ومقابلاتك، مع فلتر لكل لغة.</p>
+          <span class="card-foot">ابدأ من الشهر الأول ←</span>
+        </a>
         <a href="#week1" class="week-card">
           <span class="week-num">الأسبوع 1</span>
           <h3>HTML + CSS</h3>
@@ -95,6 +106,34 @@
       <div class="notice soft">
         <strong>📌 القواعد الذهبية:</strong> اكتب الكود بيدك • الخطأ هو الدرس • قسّم المشكلة لخطوات • راجع بعد يومين • واسألني لو وقفت.
       </div>
+    </section>
+
+    <!-- ============ خطة السنة: 48 درس ============ -->
+    <section id="year" class="page-section">
+      <div class="section-head">
+        <span class="badge">📅 سنة كاملة</span>
+        <h2>خطة السنة — 12 شهر × 8 دروس = 96 درس</h2>
+        <p>زي ما طلبت: دروس كتير في كل لغة تتعلّم فيها كل حاجة. هنا كل الدروس مرتّبة شهر بشهر، والشرح المفصّل لكل درس موجود في ملف الـ Markdown بتاع الشهر. افتح أي درس، اقرأ، وعلّم خانة «خلصت» عشان تقدّمك يتحفظ تلقائيًا — كل ده في نفس الصفحة والرابط.</p>
+      </div>
+
+      <div class="notice soft">
+        <strong>🧭 طريقة الاستخدام:</strong>درسين في الأسبوع تكفي (48 درس ≈ سنتين لو كل أسبوع درس، أو سنة لو درسين). بعد كل درس افتح «اسألني» واكتبلي عليه — الدرس اللي فاتح هيترفق مع سؤالك تلقائيًا.
+      </div>
+
+      <div class="lang-filter" id="langFilter">
+        <button class="lang-chip active" data-lang="all">كل الدروس (96)</button>
+        <button class="lang-chip" data-lang="html">🧱 HTML</button>
+        <button class="lang-chip" data-lang="css">🎨 CSS</button>
+        <button class="lang-chip" data-lang="js">⚡ JavaScript</button>
+        <button class="lang-chip" data-lang="python">🐍 Python</button>
+        <button class="lang-chip" data-lang="sql">🗄️ SQL</button>
+        <button class="lang-chip" data-lang="security">🛡️ أمن</button>
+        <button class="lang-chip" data-lang="design">✏️ تصميم</button>
+        <button class="lang-chip" data-lang="tools">🛠️ أدوات</button>
+        <button class="lang-chip" data-lang="project">🚀 مشاريع</button>
+      </div>
+
+      <div id="yearMonths"></div>
     </section>
 
     <!-- ============ أفكار الفهم ============ -->
