@@ -1135,7 +1135,7 @@ with open("stats.json", "w", encoding="utf-8") as f:
 
 ### تمرين ٣ — مقال Markdown
 
-**المploadوب:** اقرأ ملف `posts/hello.md` فيه `title` و`date` في header، واعرضه كـ HTML.
+**المطلوب:** اقرأ ملف `posts/hello.md` فيه `title` و`date` في header، واعرضه كـ HTML.
 
 <details>
 <summary>💡 تلميح</summary>
@@ -1414,7 +1414,7 @@ console.log(countWords(["قهوة", "كتب", "قهوة"])); // { قهوة: 2, �
 <details>
 <summary>💡 تلميح</summary>
 
-متكتبش «هتعلم React» — اكتب «هبني لوحة مهام وأرفعهاGitHub».
+متكتبش «هتعلم React» — اكتب «هبني لوحة مهام وأرفعها على GitHub».
 
 </details>
 
