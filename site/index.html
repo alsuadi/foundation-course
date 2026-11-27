@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كورسي التأسيسي — موقع التفاعلي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== الشريط العلوي ===== -->
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+  <div class="brand">🎓 كورسي التأسيسي</div>
+  <div class="top-actions">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" placeholder="ابحث في الدروس...">
+    </div>
+    <button class="icon-btn" id="themeBtn" title="تغيير المظهر">🌙</button>
+  </div>
+</header>
+
+<!-- ===== شريط التقدّم ===== -->
+<div class="progress-bar-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-label" id="progressLabel">0% — ابدأ الدرس الأول 🚀</span>
+</div>
+
+<div class="layout">
+
+  <!-- ===== القائمة الجانبية ===== -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav">
+      <a class="nav-item active" href="#home">🏠 البداية</a>
+      <a class="nav-item" href="#ideas">💡 أفكار الفهم</a>
+      <a class="nav-item" href="#week1">1️⃣ HTML + CSS</a>
+      <a class="nav-item" href="#week2">2️⃣ JavaScript</a>
+      <a class="nav-item" href="#week3">3️⃣ Python</a>
+      <a class="nav-item" href="#week4">4️⃣ أمن + تصميم</a>
+      <a class="nav-item" href="#exercises">🧠 تمارين</a>
+      <a class="nav-item" href="#ask">💬 اسألني</a>
+      <a class="nav-item" href="#next">🧭 الخطوة التالية</a>
+    </nav>
+    <div class="sidebar-tip">
+      💡 <strong>نصيحة:</strong> لو حاجة وقفت معاك، ابعتلي واسألني فورًا — متستناش لحد آخر الكورس.
+    </div>
+  </aside>
+
+  <!-- ===== المحتوى ===== -->
+  <main class="content">
+
+    <!-- ============ البداية ============ -->
+    <section id="home" class="page-section">
+      <div class="hero">
+        <div class="hero-emoji">🚀</div>
+        <h1>من الصفر... لأساس متين في 4 أسابيع</h1>
+        <p class="lead">هنمشي «لغة بلغة»: HTML ← CSS ← JavaScript ← Python ← أمن وتصميم. كل أسبوع تبني حاجة حقيقية تشوفها قدامك.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#week1">ابدأ الأسبوع الأول</a>
+          <button class="btn ghost" id="resetBtn">إعادة ضبط التقدّم</button>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <a href="#week1" class="week-card">
+          <span class="week-num">الأسبوع 1</span>
+          <h3>HTML + CSS</h3>
+          <p>الهيكل والشكل — تبني صفحتك الأولى وتشوفها في المتصفح.</p>
+          <span class="card-foot">7 دروس · مشروع: صفحة تعريفية</span>
+        </a>
+        <a href="#week2" class="week-card">
+          <span class="week-num">الأسبوع 2</span>
+          <h3>JavaScript</h3>
+          <p>المنطق والتفاعل — تضيف حياة للصفحة اللي عملتها.</p>
+          <span class="card-foot">9 دروس · مشروع: To-Do List</span>
+        </a>
+        <a href="#week3" class="week-card">
+          <span class="week-num">الأسبوع 3</span>
+          <h3>Python</h3>
+          <p>البيانات والـ AI — تقرأ CSV وتعمل رسم بياني.</p>
+          <span class="card-foot">8 دروس · مشروع: محلل مبيعات</span>
+        </a>
+        <a href="#week4" class="week-card">
+          <span class="week-num">الأسبوع 4</span>
+          <h3>أمن + تصميم</h3>
+          <p>تراجع شغلك بعين المستخدم والمهاجم وتطلع نسخة نهائية.</p>
+          <span class="card-foot">4 أجزاء · مشروع ختامي</span>
+        </a>
+      </div>
+
+      <div class="notice">
+        <strong>⚙️ الأدوات المطلوبة:</strong> VS Code + متصفح Chrome/Edge + Python (فعّل <code>Add Python to PATH</code>) + Figma اختياري + GitHub اختياري.
+      </div>
+
+      <div class="notice soft">
+        <strong>📌 القواعد الذهبية:</strong> اكتب الكود بيدك • الخطأ هو الدرس • قسّم المشكلة لخطوات • راجع بعد يومين • واسألني لو وقفت.
+      </div>
+    </section>
+
+    <!-- ============ أفكار الفهم ============ -->
+    <section id="ideas" class="page-section">
+      <div class="section-head">
+        <span class="badge">💡 من عندي لك</span>
+        <h2>أفكار هتخليك تفهم... مش تحفظ</h2>
+        <p>البرمجة مش كلمات بتتحفظ — هي <strong>طريقة تفكير</strong>. هنا بشرح لك الأفكار اللي بتتكرر في كل لغة، بامثلة من يومك العادي. اقرأ القسم ده مرة قبل الأسبوع الأول، وارجع له كل ما تحس إنك تايه.</p>
+      </div>
+
+      <div class="mindmap">
+        <div class="mindmap-title">🗺️ الكورس كله في جملة واحدة</div>
+        <div class="mindmap-flow">
+          <span>HTML <small>مين موجود؟</small></span>
+          <b>+</b>
+          <span>CSS <small>شكله إزاي؟</small></span>
+          <b>+</b>
+          <span>JS <small>بيتحرك إزاي؟</small></span>
+          <b>+</b>
+          <span>Python <small>يحسب ويحلل إزاي؟</small></span>
+          <b>+</b>
+          <span>أمن وتصميم <small>آمن وسهل الاستخدام؟</small></span>
+        </div>
+      </div>
+
+      <details class="lesson idea" open>
+        <summary>🫖 الفكرة 1 — البرمجة = تعليمات لشخص ذكي جداً بياخد كلامك حرفيًا</summary>
+        <div class="lesson-body">
+          <p>تخيل إنك قلت لحد: «اعمللي شاي». هو مش هيعرف يبدأ — لازم تقول له:</p>
+          <ol>
+            <li>خُد كوب.</li>
+            <li>سخّن مية.</li>
+            <li>حط ملعقة شاي في الكوب.</li>
+            <li>صبّ المية.</li>
+            <li>استنى 3 دقائق.</li>
+            <li>صفّى وقدّم.</li>
+          </ol>
+          <p>الكمبيوتر بالظبط كده: <strong>مش بيخمّن، ومش بيفهم «ضمنيًا»</strong>. بيعمل اللي قولت له <em>بالحرف</em>، وبالترتيب. عشان كده المبرمج بيتمرّن على إنه يكون <strong>واضح ومرتّب ومحدد</strong>.</p>
+          <div class="tip">💡 أول مرة تكتب كود، متفكرش «هكتب برنامج» — فكّر «هكتب وصفة». الوصفة دي اسمها <strong>خوارزمية</strong>.</div>
+          <p>نفس الوصفة بثلاث صور — شوف إن الفكرة واحدة واللغة مجرد «لهجة»:</p>
+          <pre><code>// بالعربي (تفكير)
+دالة اعمل_شاي():
+  كوب = خد_كوب()
+  مية = سخّن_مية()
+  ضع(كوب, شاي)
+  صب(كوب, مية)
+  انتظر(3)
+  ارجع كوب</code></pre>
+          <pre><code>// JavaScript
+function makeTea() {
+  const cup = takeCup();
+  const water = boilWater();
+  add(cup, "tea");
+  pour(cup, water);
+  wait(3);
+  return cup;
+}</code></pre>
+          <pre><code># Python
+def make_tea():
+    cup = take_cup()
+    water = boil_water()
+    add(cup, "tea")
+    pour(cup, water)
+    wait(3)
+    return cup</code></pre>
+          <p>لاحظ: نفس الخطوات بالظبط. الفرق بس في «النقطة والقوس والكلمة الإنجليزية». <strong>لو فهمت الوصفة، فهمت البرمجة.</strong></p>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>📦 الفكرة 2 — المتغير = صندوق عليه لاصقة اسمها</summary>
+        <div class="lesson-body">
+          <p>تخيل رفّ في المطبخ عليه لاصقة مكتوب عليها <code>age</code>. حطّيت جوّه الصندوق رقم <code>25</code>. بعد عيد ميلاد كتبت <code>age = 26</code> — يعني شيلت الـ25 وحطّيت 26. <strong>الاسم ثابت، والمحتوى بيتغير.</strong></p>
+          <pre><code>let age = 25;   // حطّيت 25 في الصندوق
+age = 26;       // بدّلت المحتوى
+const name = "أحمد"; // لاصقة مش هتتبدّل</code></pre>
+          <div class="warn">فخ شائع: <code>const</code> معناه «اللاصقة مش هتتبدّل» مش «المحتوى مجمد». لو المحتوى قائم بذاته (زي رقم أو نص) فهو ثابت فعلًا. أما لو صندوق جوه قايم (زي مصفوفة)، تقدر تضيف جوّه.</div>
+          <p>ولما تقرأ <code>let x = 5; x = x + 1;</code> ما تقرأهاش كـ معادلة رياضية (مستحيل 5 = 6!) — اقرأها: <strong>«خد اللي جوّه الصندوق، زوّده 1، وحطّه تاني»</strong>. عشان كده بنقول <code>=</code> معناها «إسناد/تخزين» مش «مساواة».</p>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🚦 الفكرة 3 — الشرط = مفترق طرق</summary>
+        <div class="lesson-body">
+          <p>واقف على باب البيت: لو المطر نازل → خد مظلة. غير كده → خد نظارة. ده بالظبط <code>if / else</code>:</p>
+          <pre><code>if (مطر) {
+  خد_مظلة();
+} else {
+  خد_نظارة();
+}</code></pre>
+          <p>و <code>else if</code> يعني: «لو لا.. جرّب الشرط اللي بعده». زي ما تقول: لو مطر → مظلة، ولا لو شمس → نظارة، ولا → خد كنبة 😄</p>
+          <div class="tip">🧠 جرّب دايمًا تمثّل الشرط بـ «سؤال الإجابة منه صح أو غلط». لو ما قدرتش تجاوب عليه بـ نعم/لا، يبقى الشرط محتاج يتكتب أدق.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🔁 الفكرة 4 — الحلقة = «اعمل ده 5 مرات» بدل ما تكتبه 5 مرات</summary>
+        <div class="lesson-body">
+          <p>عندك 5 أطفال وعايز تدّي كل واحد كتاب. تقدر تكتب الجملة 5 مرات... أو تقول: <strong>«لكل طفل في الصف: أعطه كتاب»</strong>. دي الحلقة.</p>
+          <pre><code>for (let i = 0; i &lt; 5; i++) {
+  console.log("كتاب للطفل رقم", i);
+}</code></pre>
+          <p><code>i</code> هو العدّاد — زي إنك بتعدّ على أصابعك. ليه بيبدأ من <strong>0</strong>؟ لأن الكمبيوتر بيعدّ من الصفر (الرف الأول في الثلاجة رقمه 0). عشان كده أول طفل رقمه 0 وآخر طفل رقمه 4 — وده سبب أشهر خطأ للمبتدئين: <code>i &lt;= 5</code> هتديك 6 أطفال 😅</p>
+          <div class="tip">🎯 قاعدة: لو عايز 5 مرات، اكتب <code>i &lt; 5</code> (من 0 لـ 4). لو عايز من 1 لـ 5، اكتب <code>for (let i=1; i&lt;=5; i++)</code>.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>⚙️ الفكرة 5 — الدالة = وصفة مسماة تستخدمها تاني وتاني</summary>
+        <div class="lesson-body">
+          <p>إنت كتبت وصفة الشاي مرة. كل ما تجوع، بتناديها بدل ما تعيد كتابتها. كده بالظبط الـ <code>function</code>.</p>
+          <pre><code>function greet(name) {   // name = المكوّن اللي بتبعته للوصفة
+  return `أهلاً ${name}`; // return = النتيجة اللي بتطلع لك
+}
+greet("أحمد");  // "أهلاً أحمد"
+greet("محمد");  // "أهلاً محمد" — نفس الوصفة، مكوّن مختلف</code></pre>
+          <p><strong>ليه الدوال مهمة جدًا؟</strong> 3 أسباب:</p>
+          <ol>
+            <li>تكتب الكود مرة وتستخدمه 100 مرة.</li>
+            <li>لو حصل خطأ، تصلحه في مكان واحد.</li>
+            <li>تبني وصفة كبيرة من وصفات صغيرة — وده اسمه «تقسيم المشكلة»، وأهم مهارة في البرمجة.</li>
+          </ol>
+          <div class="tip">🧠 لو الدالة طولت أكتر من شاشة، غالبًا محتاجة تتقسم لدالتين. زي وصفة الكيكة: عندك «اعمل العجينة» و«اخبز» — وصفة واحدة بتنادي اتنين.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🧊 الفكرة 6 — المصفوفة = ثلاجة مرقّمة، والكائن = كراسة عناوين</summary>
+        <div class="lesson-body">
+          <p><strong>المصفوفة (Array)</strong> زي ثلاجة ليها أرفف مرقّمة: الرف 0، الرف 1، الرف 2. لما تقول <code>tasks[0]</code> يعني «هات اللي في الرف الأول». ولما تحط حاجة جديدة بـ <code>push</code> يعني «زوّد رف في الآخر».</p>
+          <pre><code>const tasks = ["مذاكرة", "رياضة"];
+tasks[0];        // "مذاكرة"
+tasks.push("قراءة"); // دلوقتي 3 أرفف</code></pre>
+          <p><strong>الكائن (Object / dict)</strong> زي كراسة عناوين: بدل ما تتذكر «الرف رقم 2»، بتسأل بالاسم: <code>user["name"]</code> أو <code>user.name</code>. أنسب لو البيانات ليها معاني.</p>
+          <pre><code>const user = { name: "أحمد", age: 25 };
+user.name; // "أحمد"</code></pre>
+          <div class="tip">🎯 قاعدة اختيار: ترتيب وعدّ؟ <strong>مصفوفة</strong>. وصف وخصائص؟ <strong>كائن</strong>.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🌳 الفكرة 7 — DOM = شجرة العيلة بتاعة الصفحة</summary>
+        <div class="lesson-body">
+          <p>لما المتصفح يقرأ HTML، بيبني منه «شجرة»:</p>
+          <pre><code>html
+ └── body
+     ├── header
+     ├── main
+     │   ├── h1
+     │   └── div.card
+     └── footer</code></pre>
+          <p><code>html</code> هو الجد، <code>body</code> أبوه، والباقي أولاد وأحفاد. عشان توصل لعنصر، بتقول للمتصفح «دور على أول واحد لابس class اسمه card»:</p>
+          <pre><code>document.querySelector(".card").textContent = "جديد";</code></pre>
+          <p><code>textContent</code> يغيّر <strong>الكلام جوّه</strong> العنصر. أمّا <code>classList.add()</code> يغيّر <strong>الهدوم</strong> بتاعته (الـ CSS). والـ event بيقول له «لو حد ضغط، اعمل كذا».</p>
+          <div class="tip">🔒 ليه <code>textContent</code> مش <code>innerHTML</code>؟ لأن الـ innerHtml بيخلي النص يتفسّر كـ HTML — يعني لو المستخدم كتب <code>&lt;script&gt;</code> هيشتغل. الـ textContent بيحطه كـ «نص بس»، وده آمن.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🍽️ الفكرة 8 — HTTP = نادل بينك وبين المطبخ</summary>
+        <div class="lesson-body">
+          <p>لما تكتب <code>google.com</code> واضغط Enter:</p>
+          <ol>
+            <li><strong>DNS</strong>: دفتر تليفون بيسأل «عنوان المطبخ إيه؟» ويرجع بـ IP.</li>
+            <li>متصفحك بيبعت <strong>Request</strong> (طلب) — زي ما تقول للنادل «عايز الصفحة دي».</li>
+            <li>الخادم بيرد بـ <strong>Response</strong> (الصفحة) ومعاه رقم حالة.</li>
+          </ol>
+          <table>
+            <tr><th>الكود</th><th>المعنى</th><th>التشبيه</th></tr>
+            <tr><td>200</td><td>تم بنجاح</td><td>«خد طلبك»</td></tr>
+            <tr><td>404</td><td>مش موجود</td><td>«الطبق ده مش في القائمة»</td></tr>
+            <tr><td>500</td><td>خطأ في الخادم</td><td>«المطبخ اتخنق»</td></tr>
+          </table>
+          <p><strong>HTTPS</strong> = نفس النادل بس لابس قفازات وبيلفّ الكلام في مغلّف مشفّر (SSL/TLS). عشان كده ما تكتبش كلمات المرور في موقع بـ HTTP.</p>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>📝 الفكرة 9 — localStorage و JSON = مفكرة ولغة مراسلة</summary>
+        <div class="lesson-body">
+          <p>المتصفح عنده مفكرة صغيرة (<code>localStorage</code>) بتحفظ حاجات حتى لو قفلت الصفحة. بس المشكلة: <strong>بتحفظ نصوص فقط</strong>.</p>
+          <p>فلو عندك قائمة زي <code>["مذاكرة","رياضة"]</code>، بنكتبها كم نص بـ <code>JSON.stringify</code>، ولما نقرأها نرجّعها بـ <code>JSON.parse</code>. JSON نفسه مجرد «ورقة مرتّبة»:</p>
+          <pre><code>{"name": "أحمد", "age": 25, "done": false}</code></pre>
+          <pre><code>localStorage.setItem("tasks", JSON.stringify(tasks));
+const back = JSON.parse(localStorage.getItem("tasks"));</code></pre>
+          <div class="tip">🧠 فكّر في JSON كـ «لغة مشتركة» بين البرامج — بايثون يكتب ملف stats.json، وجافاسكربت يقرأه. الاتنين بيفهموا نفس الورقة.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🔄 الفكرة 10 — اللغات لهجات مش عوالم مختلفة</summary>
+        <div class="lesson-body">
+          <p>بعد ما اتعلمت JS وهتتعلم Python، هتلاقي نفس الأفكار بس بـ «لهجة» تانية. الجدول ده هيخليك تنقل بسرعة:</p>
+          <table>
+            <tr><th>الفكرة</th><th>JavaScript</th><th>Python</th></tr>
+            <tr><td>متغير</td><td><code>let x = 1;</code></td><td><code>x = 1</code></td></tr>
+            <tr><td>شرط</td><td><code>if (x &gt; 0) { }</code></td><td><code>if x &gt; 0:</code></td></tr>
+            <tr><td>دالة</td><td><code>function f() { }</code></td><td><code>def f():</code></td></tr>
+            <tr><td>قائمة</td><td><code>[1, 2]</code></td><td><code>[1, 2]</code></td></tr>
+            <tr><td>كائن</td><td><code>{"a": 1}</code></td><td><code>{"a": 1}</code></td></tr>
+            <tr><td>طباعة</td><td><code>console.log()</code></td><td><code>print()</code></td></tr>
+            <tr><td>تعليق</td><td><code>// ...</code></td><td><code># ...</code></td></tr>
+          </table>
+          <div class="tip">💡 الفرق الأكبر: JS بتستخدم <code>{}</code> و <code>;</code>، أما Python بتستخدم <strong>المسافة (4)</strong> و <code>:</code>. غير كده، الأفكار واحدة.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🧭 الفكرة 11 — قبل ما تكتب أي كود، اسأل نفسك 5 أسئلة</summary>
+        <div class="lesson-body">
+          <ol>
+            <li><strong>المطلوب إيه بالظبط؟</strong> اكتبه بجملة عربية قبل ما تفتح المحرر. («عايز الزرار يمسح كل المهام»)</li>
+            <li><strong>إيه المدخلات وإيه النتيجة؟</strong> المدخل = اللي هتدخله (نص من المستخدم). النتيجة = اللي هطلعه (قائمة متحدّثة).</li>
+            <li><strong>قسّمه لخطوات صغيرة.</strong> «هقرأ القائمة → هضيف المهمة → هحفظ → هرسم تاني». 4 خطوات بدل مشكلة كبيرة.</li>
+            <li><strong>إيه أصغر حاجة أقدر أجرّبها أول؟</strong> جرّب تضيف مهمة واحدة قبل ما تبني العدّاد والحفظ.</li>
+            <li><strong>لو حصل خطأ، إيه آخر حاجة غيّرتها؟</strong> الخطأ غالبًا في آخر 3 أسطر كتبتها — مش في أولهم.</li>
+          </ol>
+          <div class="tip">🎯 المبرمج المحترف مش اللي بيعرف كل الحاجات — ده اللي بيعرف <strong>يقسّم المشكلة</strong> و<strong>يراجع بهدوء</strong>.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🚑 الفكرة 12 — خطة إنقاذ لما الكود ما يشتغلش</summary>
+        <div class="lesson-body">
+          <ol>
+            <li><strong>اقرأ رسالة الخطأ بهدوء.</strong> ابدأ من آخر سطر — غالبًا بيقول لك رقم السطر والسبب.</li>
+            <li><strong>شوف آخر حاجة كتبتها.</strong> استخدم <code>console.log</code> أو <code>print</code> قبل وبعد السطر المشكوك فيه واكتب معاه علامة («وصلت هنا ✅»).</li>
+            <li><strong>جرّب بأصغر قيمة.</strong> بدل 100 صف، جرّب صفين بس.</li>
+            <li><strong>راجع الشكل:</strong> في JS الأقواس <code>() {} []</code> والفاصلة المنقوطة <code>;</code>. في Python النقط <code>:</code> و4 مسافات.</li>
+            <li><strong>قارن اللي توقعته باللي حصل.</strong> لو توقعت «أحمد» وطلع <code>undefined</code>، يعني الصندوق افتُتحت قبل ما يتحط فيه حاجة.</li>
+            <li><strong>لو اتخنقت، قوللي.</strong> الصندوق 💬 اسألني مفتوح — اكتب فيه وقول «سؤالي في الموقع» وأقرأه وأرد عليك 🤝.</li>
+          </ol>
+          <div class="warn">ممنوع تستسلم بعد 3 دقائق وممنوع كمان تفضل ساعتين من غير ما تسأل. زمن التعلم الطبيعي = محاولة، خطأ، سؤال، فهم، محاولة تانية.</div>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>🧯 الفكرة 13 — الأخطاء الشائعة مش غباء... ليها أسباب طبيعية</summary>
+        <div class="lesson-body">
+          <table>
+            <tr><th>اللي بيحصل</th><th>ليه بيحصل؟</th><th>الحل</th></tr>
+            <tr><td><code>x = 5</code> جوّه if ما بيشتغلش</td><td><code>=</code> معناها «احفظ» مش «قارن»</td><td>استخدم <code>===</code></td></tr>
+            <tr><td>Python بيقول SyntaxError</td><td>نسيت <code>:</code> بعد if/for/def</td><td>حطّه في نهاية السطر</td></tr>
+            <tr><td>IndentationError</td><td>مسافة 3 بدل 4 أو خلط Tab بمسافات</td><td>التزام بالـ Tab في كل الملف</td></tr>
+            <tr><td><code>undefined</code></td><td>قرأت متغير قبل ما تحط فيه قيمة</td><td>عرّفه أول</td></tr>
+            <tr><td><code>null / Cannot read property</code></td><td><code>querySelector</code> ما لقى عنصر — غالبًا اسم class غلط أو السكربت اتكتب قبل العنصر</td><td>راجع الـ selector ومكان <code>&lt;script&gt;</code></td></tr>
+            <tr><td>????? بدل العربية</td><td>ترميز الملف مش UTF-8</td><td><code>&lt;meta charset="UTF-8"&gt;</code> + حفظ UTF-8</td></tr>
+            <tr><td>الصفحة من غير ألوان</td><td>ملف CSS مش مربوط أو اسمه مختلف</td><td>راجع سطر <code>&lt;link&gt;</code></td></tr>
+            <tr><td>الفورم بيعمل reload</td><td>السلوك الافتراضي للـ submit</td><td><code>e.preventDefault()</code></td></tr>
+          </table>
+        </div>
+      </details>
+
+      <details class="lesson idea">
+        <summary>📖 الفكرة 14 — معجم صغير ترجع له وقت ما تسمع كلمة غريبة</summary>
+        <div class="lesson-body">
+          <table>
+            <tr><th>الكلمة</th><th>ببساطة</th></tr>
+            <tr><td>خوارزمية</td><td>خطوات مرتّبة لحل مشكلة (زي الوصفة)</td></tr>
+            <tr><td>سكربت Script</td><td>ملف فيه تعليمات بيقرأه المتصفح أو Python</td></tr>
+            <tr><td>Selector</td><td>الطريقة اللي بتدور بيها على عنصر في الصفحة</td></tr>
+            <tr><td>Event</td><td>حاجة حصلت (ضغطة، كتابة، تحريك ماوس)</td></tr>
+            <tr><td>Parameter</td><td>المكوّن اللي بتبعته للدالة</td></tr>
+            <tr><td>Return</td><td>النتيجة اللي الدالة بترجّعها</td></tr>
+            <tr><td>Index</td><td>رقم الرف في المصفوفة (بيبدأ من 0)</td></tr>
+            <tr><td>API</td><td>طريقة يتكلم بيها برنامج مع برنامج تاني</td></tr>
+            <tr><td>Request / Response</td><td>الطلب والرد بين المتصفح والخادم</td></tr>
+            <tr><td>Package / مكتبة</td><td>كود كتبه غيرك وتقدر تستخدمه بـ <code>import</code></td></tr>
+            <tr><td>pip</td><td>أداة تثبّت لك المكتبات في Python</td></tr>
+            <tr><td>Framework</td><td>هيكل جاهز تبني عليه بدل ما تبدأ من الصفر</td></tr>
+            <tr><td>Debug</td><td>تلاقي سبب الخطأ وتصلحه</td></tr>
+            <tr><td>Responsive</td><td>الصفحة تتظبط على أي حجم شاشة</td></tr>
+            <tr><td>Deploy</td><td>تنشر شغلك على الإنترنت</td></tr>
+            <tr><td>XSS</td><td>حد يزرع كود في صفحتك عبر نص إدخالي</td></tr>
+            <tr><td>Salt</td><td>إضافة عشوائية لكمة المرور قبل التشفير</td></tr>
+          </table>
+        </div>
+      </details>
+
+      <div class="notice soft">
+        <strong>🤝 وأهم فكرة في القسم ده:</strong> لو قرأت حاجة هنا ولم تقتنع بيها أو محتاج مثال تاني — الصندوق 💬 اسألني مفتوح. اكتب سؤالك، احفظه، وقول «سؤالي في الموقع» وأنا أشرحها لك بطريقتك أنت.
+      </div>
+    </section>
+
+    <!-- ============ الأسبوع 1 ============ -->
+    <section id="week1" class="page-section">
+      <div class="section-head">
+        <span class="badge">الأسبوع 1</span>
+        <h2>HTML + CSS</h2>
+        <p>الهدف: صفحة تعريفية شخصية، RTL، وشكلها لائق على الموبايل والكمبيوتر.</p>
+      </div>
+
+      <div class="notice soft">
+        🌱 <strong>جديد خالص؟</strong> قبل ما تبدأ، اقرأ <a href="#ideas" class="js-link">قسم أفكار الفهم</a> — هشرح لك فيه المتغير والدالة والشرط بامثلة من يومك، وده هيخلي الدروس الجاية أسهل بكتير.
+      </div>
+
+      <details class="lesson" open>
+        <summary>الدرس 1 — إيه هو الويب أصلاً؟</summary>
+        <div class="lesson-body">
+          <p>تخيل مطعم:</p>
+          <ul>
+            <li><strong>المتصفح</strong> = الزبون اللي بيطلب ويقرأ.</li>
+            <li><strong>الخادم</strong> = المطبخ اللي بيجهّز الصفحة.</li>
+            <li><strong>HTTP/HTTPS</strong> = النادل اللي بينقل الطلب والرد.</li>
+            <li><strong>HTML</strong> = المحتوى، <strong>CSS</strong> = الشكل، <strong>JS</strong> = التفاعل (الأسبوع الجاي).</li>
+          </ul>
+          <div class="tip">📝 لما تفتح ملف HTML من جهازك، المتصفح بيقرأه مباشرة — مش محتاج إنترنت.</div>
+          <label class="check"><input type="checkbox" data-progress="w1-1"> فهمت تقسيم المتصفح/الخادم/HTML/CSS</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 2 — الهيكل الأساسي لـ HTML</summary>
+        <div class="lesson-body">
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;صفحتي الأولى&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلاً بك!&lt;/h1&gt;
+  &lt;p&gt;دي أول صفحة أكتبها.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <table>
+            <tr><th>السطر</th><th>المعنى</th></tr>
+            <tr><td><code>lang="ar" dir="rtl"</code></td><td>عربي واتجاه من اليمين لليسار.</td></tr>
+            <tr><td><code>charset="UTF-8"</code></td><td>عشان الحروف العربية تظهر صح.</td></tr>
+            <tr><td><code>viewport</code></td><td>عشان الصفحة تتظبط على الموبايل.</td></tr>
+            <tr><td><code>&lt;head&gt;</code></td><td>معلومات مش بتظهر للزائر.</td></tr>
+            <tr><td><code>&lt;body&gt;</code></td><td>كل اللي هيظهر للمستخدم.</td></tr>
+          </table>
+          <div class="tip">⚠️ معظم الوسوم ليها بداية ونهاية: <code>&lt;p&gt;...&lt;/p&gt;</code>. الوسوم الذاتية زي <code>&lt;img&gt;</code> و <code>&lt;br&gt;</code> ما بيحتاجوش إغلاق.</div>
+          <label class="check"><input type="checkbox" data-progress="w1-2"> كتبت الهيكل بنفسي وشغّلته في المتصفح</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 3 — الوسوم المهمة</summary>
+        <div class="lesson-body">
+          <pre><code>&lt;h1&gt;عنوان كبير&lt;/h1&gt;        &lt;!-- من h1 لـ h6 --&gt;
+&lt;p&gt;فقرة نص عادي.&lt;/p&gt;
+&lt;a href="https://example.com"&gt;رابط&lt;/a&gt;
+&lt;img src="photo.jpg" alt="وصف الصورة"&gt;
+&lt;ul&gt;&lt;li&gt;أول&lt;/li&gt;&lt;li&gt;تاني&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;خطوة 1&lt;/li&gt;&lt;li&gt;خطوة 2&lt;/li&gt;&lt;/ol&gt;
+&lt;div&gt;صندوق كتلة&lt;/div&gt;
+&lt;span&gt;جزء جوه السطر&lt;/span&gt;
+&lt;hr&gt; &lt;br&gt;</code></pre>
+          <p><code>div</code> بيبدأ سطر جديد، <code>span</code> بيجوه السطر. ودايمًا اكتب <code>alt</code> للصورة.</p>
+          <label class="check"><input type="checkbox" data-progress="w1-3"> عارف أستخدم أهم 8 وسوم</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 4 — الفورم (Forms)</summary>
+        <div class="lesson-body">
+          <pre><code>&lt;form action="#" method="post"&gt;
+  &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+  &lt;input id="name" name="name" type="text" placeholder="اكتب اسمك"&gt;
+
+  &lt;label for="email"&gt;الإيميل:&lt;/label&gt;
+  &lt;input id="email" name="email" type="email"&gt;
+
+  &lt;textarea id="msg" name="msg" rows="4"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          <p><code>for</code> في الـ label مرتبط بـ <code>id</code> في الـ input. و <code>type="email"</code> بيعمل تحقق تلقائي.</p>
+          <label class="check"><input type="checkbox" data-progress="w1-4"> عملت فورم وربطت label بـ input</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 5 — CSS منين نبدأ؟</summary>
+        <div class="lesson-body">
+          <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+          <pre><code>selector {
+  property: value;
+}
+h1 { color: blue; font-size: 32px; }
+.container { color: #333; }   /* class */
+#header { background: #eee; } /* id */
+a:hover { color: red; }       /* عند الماوس */</code></pre>
+          <p>الطريقة الخارجية (ملف منفصل) هي الأفضل دايمًا.</p>
+          <label class="check"><input type="checkbox" data-progress="w1-5"> فاهم الفرق بين class (#) و (.) و :hover</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 6 — Box Model + Flex + Grid</summary>
+        <div class="lesson-body">
+          <pre><code>* { box-sizing: border-box; }
+
+.card {
+  width: 300px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  margin: 16px;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}</code></pre>
+          <table>
+            <tr><th>الجزء</th><th>المعنى</th></tr>
+            <tr><td>margin</td><td>مسافة خارجية</td></tr>
+            <tr><td>border</td><td>حدود</td></tr>
+            <tr><td>padding</td><td>مسافة داخلية</td></tr>
+            <tr><td>content</td><td>المحتوى</td></tr>
+          </table>
+          <div class="tip">🧭 قاعدة سريعة: صف/عمود واحد → <strong>Flex</strong>. شبكة 2D (كروت/معرض) → <strong>Grid</strong>.</div>
+          <label class="check"><input type="checkbox" data-progress="w1-6"> استخدمت Flex و Grid في مكانهم الصح</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 7 — Responsive + مشروع الأسبوع</summary>
+        <div class="lesson-body">
+          <pre><code>.card { width: 100%; }
+@media (min-width: 768px) {
+  .card { width: 48%; }
+}</code></pre>
+          <p><strong>المشروع:</strong> اعمل مجلد <code>my-first-site</code> فيه <code>index.html</code> و <code>style.css</code>، واصنع: Header + قسم عنّي + 3 كروت بالـ Grid + فورم تواصل + Footer. وخلّي الصفحة RTL.</p>
+          <label class="check"><input type="checkbox" data-progress="w1-7"> سليّمت صفحة تعريفية شغالة على الموبايل</label>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ الأسبوع 2 ============ -->
+    <section id="week2" class="page-section">
+      <div class="section-head">
+        <span class="badge">الأسبوع 2</span>
+        <h2>JavaScript</h2>
+        <p>الهدف: To-Do List تضيف وتحذف وتحفظ المهام بعد إغلاق الصفحة.</p>
+      </div>
+
+      <details class="lesson" open>
+        <summary>الدرس 1 — أول سطر كود + Console</summary>
+        <div class="lesson-body">
+          <pre><code>&lt;script src="app.js"&gt;&lt;/script&gt;  &lt;!-- قبل &lt;/body&gt; --&gt;</code></pre>
+          <pre><code>console.log("السكربت شغال!");</code></pre>
+          <p>افتح F12 ← تبويب Console ← هتلاقي الرسالة. الـ Console أحسن صديق لك.</p>
+          <label class="check"><input type="checkbox" data-progress="w2-1"> فتحت Console وشفت رسالتي</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 2 — المتغيرات والأنواع</summary>
+        <div class="lesson-body">
+          <pre><code>let name = "أحمد";   // متغير
+const age = 25;      // ثابت
+let isStudent = true;
+let nothing = null;
+let notDefined;      // undefined
+
+const msg = `أهلاً ${name}، عمرك ${age}`; // template literal</code></pre>
+          <label class="check"><input type="checkbox" data-progress="w2-2"> فاهم الفرق بين let و const و var</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 3 — العمليات والشروط</summary>
+        <div class="lesson-body">
+          <pre><code>10 % 3;   // 1 باقي القسمة
+10 ** 3;  // 1000
+x === 10; // صح — بالقيمة والنوع
+x == "10"; // خطير — بالقيمة بس
+
+if (score &gt;= 90) {
+  console.log("ممتاز");
+} else if (score &gt;= 60) {
+  console.log("جيد");
+} else {
+  console.log("لازم تذاكر أكتر");
+}
+x &gt; 5 &amp;&amp; y &lt; 5;  // AND
+x &gt; 5 || y &gt; 5;  // OR
+!isStudent;       // NOT</code></pre>
+          <div class="tip">⚠️ استخدم <code>===</code> دايمًا.</div>
+          <label class="check"><input type="checkbox" data-progress="w2-3"> كتبت شرط if/else بنفسي</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 4 — الحلقات</summary>
+        <div class="lesson-body">
+          <pre><code>for (let i = 0; i &lt; 5; i++) {
+  console.log(i); // 0 1 2 3 4
+}
+const tasks = ["مذاكرة", "رياضة"];
+tasks.forEach((task, index) =&gt; console.log(index + 1, task));
+
+let i = 0;
+while (i &lt; 3) { console.log(i); i++; }</code></pre>
+          <div class="tip">⚠️ لو نسيت <code>i++</code> في الـ while، الصفحة هتعلق.</div>
+          <label class="check"><input type="checkbox" data-progress="w2-4"> عارف أستخدم for و forEach</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 5 — الدوال</summary>
+        <div class="lesson-body">
+          <pre><code>function greet(name) {
+  return `أهلاً ${name}`;
+}
+const add = (a, b) =&gt; a + b;   // arrow function
+const isEven = n =&gt; n % 2 === 0;</code></pre>
+          <p>الدالة = تكتب الكود مرة وتستخدمه 100 مرة.</p>
+          <label class="check"><input type="checkbox" data-progress="w2-5"> كتبت دالة وأعدت استخدامها</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 6 — المصفوفات والكائنات</summary>
+        <div class="lesson-body">
+          <pre><code>const tasks = ["مذاكرة", "رياضة"];
+tasks.push("قراءة");      // إضافة
+tasks.pop();              // حذف من الآخر
+tasks.length;             // الطول
+tasks.map(t =&gt; t.toUpperCase());
+tasks.filter(t =&gt; t.includes("ة"));
+
+const user = { name: "أحمد", age: 25, skills: ["HTML"] };
+user.name;        // "أحمد"
+user.city = "القاهرة";
+user.greet() { return `أهلاً ${this.name}`; }</code></pre>
+          <label class="check"><input type="checkbox" data-progress="w2-6"> جرّبت push و filter و map</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 7 — DOM</summary>
+        <div class="lesson-body">
+          <pre><code>document.querySelector(".card");
+document.querySelectorAll(".card");
+const title = document.querySelector("h1");
+title.textContent = "العنوان الجديد";
+title.style.color = "blue";
+title.classList.add("active");
+title.classList.toggle("hidden");
+
+const li = document.createElement("li");
+li.textContent = "مهمة";
+document.querySelector("ul").appendChild(li);</code></pre>
+          <div class="tip">🔒 استخدم <code>textContent</code> مش <code>innerHTML</code> مع أي نص من المستخدم (هتلاقي السبب في الأسبوع 4).</div>
+          <label class="check"><input type="checkbox" data-progress="w2-7"> غيّرت نص عنصر من الكود</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 8 — الأحداث (Events)</summary>
+        <div class="lesson-body">
+          <pre><code>btn.addEventListener("click", () =&gt; console.log("اتضغط!"));
+input.addEventListener("input", e =&gt; console.log(e.target.value));
+form.addEventListener("submit", e =&gt; {
+  e.preventDefault(); // عشان الصفحة ما تتعملش reload
+});</code></pre>
+          <p>أحداث تانية: <code>mouseover</code>، <code>keydown</code>، <code>change</code>، <code>focus</code>.</p>
+          <label class="check"><input type="checkbox" data-progress="w2-8"> فاهم ليه بنعمل preventDefault</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 9 — localStorage + مشروع الأسبوع</summary>
+        <div class="lesson-body">
+          <pre><code>localStorage.setItem("tasks", JSON.stringify(tasks));
+const saved = JSON.parse(localStorage.getItem("tasks"));
+localStorage.removeItem("tasks");</code></pre>
+          <p><strong>المشروع:</strong> في <code>app.js</code> اعمل: اقرأ من localStorage → دالة <code>render()</code> ترسم المهام → submit يضيف → الضغط يبدّل الحالة → زرار الحذف يشيل → كل تغيير يتحفظ وينادي <code>render()</code>. واعمل عدّاد للمهام المتبقية.</p>
+          <div class="tip">💡 ارسم <code>render()</code> أول حاجة — هي «قلب» التطبيق.</div>
+          <label class="check"><input type="checkbox" data-progress="w2-9"> الـ To-Do بيحفظ بعد الـ refresh</label>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ الأسبوع 3 ============ -->
+    <section id="week3" class="page-section">
+      <div class="section-head">
+        <span class="badge">الأسبوع 3</span>
+        <h2>Python</h2>
+        <p>الهدف: سكربت يقرأ CSV، يحسب الإجماليات، ويرسم Bar Chart.</p>
+      </div>
+
+      <details class="lesson" open>
+        <summary>الدرس 1 — التثبيت وأول سكربت</summary>
+        <div class="lesson-body">
+          <pre><code>python --version
+
+print("أهلاً يا Python!")
+name = "أحمد"
+print(f"أهلاً {name}، إزاي الحال؟")</code></pre>
+          <p>شغّله بـ <code>python hello.py</code>. أهم حاجة وقت التثبيت: فعّل <code>Add Python to PATH</code>.</p>
+          <div class="tip">📌 فرق عن JS: مفيش <code>{}</code> — Python بيستخدم <strong>المسافة (4)</strong> لتحديد الكتل.</div>
+          <label class="check"><input type="checkbox" data-progress="w3-1"> طبع "أهلاً يا Python" بنجاح</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 2 — الأنواع والإدخال</summary>
+        <div class="lesson-body">
+          <pre><code>name = "أحمد"       # str
+age = 25            # int
+height = 1.75       # float
+is_student = True   # bool (حرف كبير)
+nothing = None      # None
+
+print(f"اسمي {name} وعمري {age}")
+name = input("اكتب اسمك: ")
+age = int(input("عمرك: "))  # input بيرجع نص</code></pre>
+          <label class="check"><input type="checkbox" data-progress="w3-2"> استخدمت input و f-string</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 3 — العمليات والشروط</summary>
+        <div class="lesson-body">
+          <pre><code>10 / 3   # 3.333
+10 // 3  # 3 (صحيحة)
+10 ** 3  # 1000
+
+score = 75
+if score &gt;= 90:
+    print("ممتاز")
+elif score &gt;= 60:
+    print("جيد")
+else:
+    print("لازم تذاكر أكتر")</code></pre>
+          <div class="tip">⚠️ الـ <code>:</code> في نهاية السطر إلزامي في Python.</div>
+          <label class="check"><input type="checkbox" data-progress="w3-3"> كتبت شرط if/elif/else بـ 4 مسافات</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 4 — الحلقات</summary>
+        <div class="lesson-body">
+          <pre><code>for i in range(5):        # 0..4
+    print(i)
+for i in range(1, 6):     # 1..5
+    print(i)
+for task in ["مذاكرة", "رياضة"]:
+    print(task)
+for index, task in enumerate(tasks):
+    print(index + 1, task)
+i = 0
+while i &lt; 3:
+    print(i); i += 1</code></pre>
+          <label class="check"><input type="checkbox" data-progress="w3-4"> عارف أستخدم range و enumerate</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 5 — الدوال</summary>
+        <div class="lesson-body">
+          <pre><code>def greet(name="صديقي"):
+    """أهلاً بالاسم"""
+    return f"أهلاً {name}"
+
+def min_max(nums):
+    return min(nums), max(nums)
+
+low, high = min_max([3, 1, 9, 2])</code></pre>
+          <label class="check"><input type="checkbox" data-progress="w3-5"> كتبت دالة ترجع أكتر من قيمة</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 6 — list و dict و set</summary>
+        <div class="lesson-body">
+          <pre><code>tasks = ["مذاكرة"]
+tasks.append("قراءة")
+tasks.remove("مذاكرة")
+tasks[0], tasks[-1]
+tasks[1:3]
+
+user = {"name": "أحمد", "age": 25}
+user.get("city", "غير موجود")
+for key, value in user.items():
+    print(key, value)
+
+unique = set([1, 2, 2, 3])</code></pre>
+          <p><code>dict</code> = الـ object في JS، و <code>list</code> = الـ array.</p>
+          <label class="check"><input type="checkbox" data-progress="w3-6"> فرّقت بين list و dict</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 7 — الملفات + المكتبات</summary>
+        <div class="lesson-body">
+          <pre><code>with open("data.txt", "r", encoding="utf-8") as f:
+    print(f.read())
+with open("out.txt", "w", encoding="utf-8") as f:
+    f.write("مرحباً\n")</code></pre>
+          <pre><code>pip install pandas matplotlib
+
+import pandas as pd
+df = pd.read_csv("sales.csv")
+print(df.head())
+print(df.describe())</code></pre>
+          <p><code>with</code> بتقفل الملف تلقائيًا. و <code>pandas</code> = زي Excel داخل الكود.</p>
+          <label class="check"><input type="checkbox" data-progress="w3-7"> نزّلت pandas وقرأت CSV</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الدرس 8 — مشروع محلل المبيعات</summary>
+        <div class="lesson-body">
+          <pre><code>product,price,quantity
+قهوة,25,3
+شاي,15,5
+كعك,40,2</code></pre>
+          <pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("sales.csv")
+df["total"] = df["price"] * df["quantity"]
+print(df)
+print(df.loc[df["total"].idxmax()])
+df.plot(x="product", y="total", kind="bar")
+plt.show()</code></pre>
+          <label class="check"><input type="checkbox" data-progress="w3-8"> شفت الرسم البياني وشفت النتيجة</label>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ الأسبوع 4 ============ -->
+    <section id="week4" class="page-section">
+      <div class="section-head">
+        <span class="badge">الأسبوع 4</span>
+        <h2>أمن + تصميم + المشروع الختامي</h2>
+        <p>نراجع كل اللي عملناه بعين المستخدم وبعين المهاجم.</p>
+      </div>
+
+      <details class="lesson">
+        <summary>الجزء 1 — أساسيات الشبكات</summary>
+        <div class="lesson-body">
+          <table>
+            <tr><th>المفهوم</th><th>الشرح</th></tr>
+            <tr><td>IP</td><td>عنوان الجهاز على الشبكة</td></tr>
+            <tr><td>DNS</td><td>دفتر تليفون يترجم google.com لـ IP</td></tr>
+            <tr><td>HTTP / HTTPS</td><td>نادل بدون/بـ تشفير SSL</td></tr>
+            <tr><td>Port</td><td>80 للـ HTTP، 443 للـ HTTPS</td></tr>
+            <tr><td>Status</td><td>200 نجاح · 404 مش موجود · 500 خطأ خادم</td></tr>
+          </table>
+          <pre><code>fetch("https://example.com").then(r =&gt; console.log(r.status, r.ok));</code></pre>
+          <label class="check"><input type="checkbox" data-progress="w4-1"> جرّبت fetch وشفت الـ status</label>
+        </div>
+      </details>
+
+      <details class="lesson" open>
+        <summary>الجزء 2 — التفكير الأمني</summary>
+        <div class="lesson-body">
+          <div class="warn">القاعدة: <strong>ما تثقش في أي حاجة جاية من المستخدم</strong> — حتى لو شكلها بريء.</div>
+          <p><strong>1. XSS — حقن سكربت:</strong></p>
+          <pre><code>// ❌ خطير
+div.innerHTML = userInput;
+// ✅ آمن
+div.textContent = userInput;</code></pre>
+          <p><strong>2. SQL Injection:</strong></p>
+          <pre><code># ❌ خطير
+cursor.execute(f"SELECT * FROM users WHERE name = '{name}'")
+# ✅ آمن
+cursor.execute("SELECT * FROM users WHERE name = %s", (name,))</code></pre>
+          <p><strong>3. عادات بسيطة:</strong> 2FA · حدّث البرامج · HTTPS · Password Manager · ما تكتبش API keys في الكود (استخدم Environment Variables).</p>
+          <label class="check"><input type="checkbox" data-progress="w4-2"> صحّحت مثال XSS ومثال SQL</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الجزء 3 — مبادئ التصميم</summary>
+        <div class="lesson-body">
+          <ul>
+            <li><strong>تباين:</strong> نص داكن على خلفية فاتحة.</li>
+            <li><strong>محاذاة:</strong> كل حاجة على خط وهمي.</li>
+            <li><strong>تكرار:</strong> نفس الألوان والخطوط والهوامش.</li>
+            <li><strong>مسافات:</strong> نظام 8px: 8، 16، 24، 32…</li>
+            <li><strong>هرمية:</strong> h1 أكبر من h2.</li>
+          </ul>
+          <pre><code>:root {
+  --primary: #2563eb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --bg: #f9fafb;
+  --radius: 12px;
+}</code></pre>
+          <p>أدوات: Coolors.co للألوان · Google Fonts (Cairo/Tajawal) · Figma للتخطيط قبل الكود.</p>
+          <label class="check"><input type="checkbox" data-progress="w4-3"> طبّقت مبادئ التصميم في صفحتك</label>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>الجزء 4 — المشروع الختامي 🎉</summary>
+        <div class="lesson-body">
+          <p>اعمل مجلد <code>dashboard</code> يجمع كل حاجة:</p>
+          <pre><code>dashboard/
+├── index.html    # الهيكل
+├── style.css     # الشكل + التصميم
+├── app.js        # التفاعل + الأمان
+├── analyze.py    # تحليل البيانات
+├── data.csv      # البيانات
+└── README.md     # الشرح</code></pre>
+          <p>Python يكتب <code>stats.json</code>:</p>
+          <pre><code>import pandas as pd, json
+df = pd.read_csv("data.csv")
+stats = {
+    "total": int(df["price"].sum()),
+    "count": len(df),
+    "top": df.loc[df["price"].idxmax(), "product"]
+}
+with open("stats.json", "w", encoding="utf-8") as f:
+    json.dump(stats, f, ensure_ascii=False, indent=2)</code></pre>
+          <p>و JS يقرأه ويعرضه بأمان:</p>
+          <pre><code>fetch("stats.json")
+  .then(r =&gt; r.json())
+  .then(stats =&gt; {
+    document.querySelector("#total").textContent = stats.total;
+    document.querySelector("#count").textContent = stats.count;
+    document.querySelector("#top").textContent = stats.top;
+  });</code></pre>
+          <div class="tip">🎯 وصلت للآخر! ارفع المشروع على GitHub وده أول portfolio حقيقي لك.</div>
+          <label class="check"><input type="checkbox" data-progress="w4-4"> سليّمت لوحة التحكم الختامية</label>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ التمارين ============ -->
+    <section id="exercises" class="page-section">
+      <div class="section-head">
+        <span class="badge">📝 تمرين</span>
+        <h2>اختبر نفسك</h2>
+        <p>حاول قبل ما تفتح الحل — ولو فتحت، خد فكرة بس ورجّع جرّب تاني.</p>
+      </div>
+
+      <details class="lesson">
+        <summary>تمرين 1 — CSS:first-letter</summary>
+        <div class="lesson-body">
+          <p>اعمل 3 فقرات وخلّي أول حرف أكبر.</p>
+          <details><summary>الحل</summary>
+            <pre><code>p::first-letter { font-size: 2em; color: #2563eb; }</code></pre>
+          </details>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>تمرين 2 — JS: الأزوجية مضروبة في 2</summary>
+        <div class="lesson-body">
+          <details><summary>الحل</summary>
+            <pre><code>const nums = [1,2,3,4,5,6];
+nums.filter(n =&gt; n % 2 === 0).map(n =&gt; n * 2); // [4,8,12]</code></pre>
+          </details>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>تمرين 3 — Python: عدد الحروف بدون مسافات</summary>
+        <div class="lesson-body">
+          <details><summary>الحل</summary>
+            <pre><code>def count_chars(text):
+    return len(text.replace(" ", ""))</code></pre>
+          </details>
+        </div>
+      </details>
+
+      <details class="lesson">
+        <summary>تمرين 4 — أمن: صحّح الكود</summary>
+        <div class="lesson-body">
+          <pre><code>div.innerHTML = userComment;  // ❌</code></pre>
+          <details><summary>الحل</summary>
+            <pre><code>div.textContent = userComment; // ✅</code></pre>
+          </details>
+        </div>
+      </details>
+
+      <div class="notice">النسخة المفصلة من كل التمارين والاختبارات في الملف: <code>../EXERCISES.md</code></div>
+    </section>
+
+    <!-- ============ اسألني ============ -->
+    <section id="ask" class="page-section">
+      <div class="section-head">
+        <span class="badge">💬 خانة خاصة بيا</span>
+        <h2>اسألني في أي لحظة</h2>
+        <p>وقفت عند حاجة؟ اكتب سؤالك هنا — والدرس اللي إنت فيه هيترفق تلقائيًا عشان أفهم سياقك من أول مرة. وبدل ما تكتب هنا، هتحفظه في الصندوق وأنا اللي هرد عليك.</p>
+      </div>
+
+      <div class="ask-card">
+        <div class="ask-card-icon">🤝</div>
+        <h3>مفيش سؤال «صغير» خالص</h3>
+        <p>اسأل عن سطر مش فاهمه، رسالة خطأ ظهرت لك، أو حتى قوللي «فكّرني بالترتيب منين أبدأ». أنا هنا طول الكورس.</p>
+        <button class="btn primary2" id="openAskFromSection">افتح صندوق السؤال ←</button>
+      </div>
+
+      <div class="notice soft">
+        <strong>🤝 مفيش إجابات جاهزة هنا.</strong> الصندوق ده سطر مباشر ليا أنا — اكتب، احفظ، وقوللي «سؤالي في الموقع» وأرد عليك بنفسي.
+      </div>
+    </section>
+
+    <!-- ============ الخطوة التالية ============ -->
+    <section id="next" class="page-section">
+      <div class="section-head">
+        <span class="badge">🧭 ما بعد الكورس</span>
+        <h2>اختار مسارك</h2>
+        <p>بقى عندك الأساس. قوللي وأجهزلك المرحلة اللي بعدها:</p>
+      </div>
+      <div class="cards-grid">
+        <div class="week-card"><h3>💻 تطوير الويب</h3><p>React / Next.js + قاعدة بيانات</p></div>
+        <div class="week-card"><h3>🤖 البيانات والـ AI</h3><p>pandas متقدم + Scikit-learn</p></div>
+        <div class="week-card"><h3>🛡️ الأمن السيبراني</h3><p>Linux + شبكات + اختبار اختراق أخلاقي</p></div>
+        <div class="week-card"><h3>🎨 التصميم</h3><p>Figma احترافي + Design Systems</p></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== زرار وصندوق «اسألني» ===== -->
+<button class="ask-fab" id="askFab" title="اسألني">💬 <span>اسألني</span></button>
+
+<div class="ask-overlay" id="askOverlay"></div>
+
+<aside class="ask-panel" id="askPanel" aria-label="اسألني">
+  <div class="ask-head">
+    <div>
+      <strong>💬 اسألني</strong>
+      <div class="ask-sub">خانة خاصة بنا طول الكورس</div>
+    </div>
+    <button class="icon-btn" id="closeAsk" aria-label="إغلاق">✕</button>
+  </div>
+
+  <div class="ask-context" id="askContext">
+    📍 السياق هيتمركز تلقائيًا لما تفتح الصندوق...
+  </div>
+
+  <div class="ask-body">
+    <div class="ask-label">✍️ اكتب لي رسالتك:</div>
+    <textarea id="askText" rows="5" placeholder="اكتب سؤالك بأي طريقة تحبها — حتى لو كان «مش فاهم حاجة»..."></textarea>
+    <div class="ask-actions">
+      <button class="btn primary2" id="saveQuestion">احفظلي السؤال 💾</button>
+      <button class="btn ghost2" id="clearQuestion">مسح</button>
+    </div>
+    <div class="ask-hint">بعد ما تحفظ، ارجع هنا في المحادثة وقول: <strong>«سؤالي في الموقع»</strong> — وأنا أقرأه من الصندوق مباشرة وأرد عليك. والدرس اللي إنت فيه بيتحفظ معاه تلقائيًا.</div>
+
+    <div class="reply-box" id="askReply" hidden>
+      <div class="reply-head">🤖 ردي عليك</div>
+      <div class="reply-body" id="askReplyBody"></div>
+    </div>
+
+    <div class="ask-label" id="historyLabel" style="display:none">🕘 رسائلك الأخيرة:</div>
+    <div class="ask-history" id="askHistory"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast">تم النسخ ✅</div>
+<script src="app.js"></script>
+</body>
+</html>
