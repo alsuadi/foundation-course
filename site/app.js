@@ -39,6 +39,7 @@ if (hash && document.getElementById(hash)) showSection(hash);
 else showSection('home');
 
 /* ===== القائمة في الموبايل ===== */
+const sidebarOverlay = document.getElementById('sidebarOverlay');
 function closeSidebarMenu() {
   sidebar.classList.remove('open');
   document.getElementById('sidebarOverlay')?.classList.remove('show');

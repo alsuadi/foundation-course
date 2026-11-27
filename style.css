@@ -602,13 +602,15 @@ th { background: var(--primary-soft); color: var(--primary); }
     position: fixed;
     top: 0;
     bottom: 0;
-    inset-inline-end: 0;
+    right: 0;
+    left: auto;
     width: min(300px, 86vw);
     height: auto;
     z-index: 85;
     display: block;
     border-inline-end: none;
-    border-inline-start: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    overscroll-behavior: contain;
     box-shadow: -8px 0 30px rgba(15, 23, 42, .18);
     padding: 58px 14px 24px;
     transform: translateX(105%);
